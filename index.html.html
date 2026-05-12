@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Satya — Strategic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --bg: #080806;
+    --bg2: #0F0F0C;
+    --fg: #F0EDE6;
+    --fg2: #9B9890;
+    --gold: #C9963A;
+    --gold2: #E8B96A;
+    --border: rgba(240,237,230,0.1);
+    --display: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  
+  /* NOISE OVERLAY */
+  .noise {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.03;
+    background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  }
+
+  /* LAYOUT & TYPOGRAPHY */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; }
+  
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 0;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+  }
+  nav a { color: var(--fg); text-decoration: none; transition: color 0.3s ease; }
+  nav a:hover { color: var(--gold); }
+
+  /* HERO SECTION */
+  .hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 0;
+  }
+  .hero-title {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--gold2);
+  }
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--fg2);
+    max-width: 600px;
+    font-weight: 300;
+  }
+
+  /* WORK SECTION */
+  .section-title {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .work-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-bottom: 6rem;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .project-info h3 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .project-info p {
+    color: var(--fg2);
+    margin-bottom: 2rem;
+  }
+  .tags {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--gold);
+  }
+  .tags span {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+  }
+  
+  /* BUTTON/CTA REVISION */
+  .cta-button {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: transparent;
+    color: var(--fg);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+  }
+  .cta-button:hover {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+
+  /* MOCKUP CONTAINER REVISION */
+  .mockup-container {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .mockup-placeholder {
+    color: var(--fg2);
+    font-family: var(--mono);
+    font-size: 0.9rem;
+  }
+  /* Nanti hapus placeholder ini kalau lu udah punya tag <img> asli */
+  
+  /* FOOTER */
+  footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    padding: 4rem 0;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+  }
+  .footer-label { color: var(--fg2); margin-bottom: 0.5rem; text-transform: uppercase; }
+  .footer-val a { color: var(--fg); text-decoration: none; }
+  .footer-val a:hover { color: var(--gold); }
+  .footer-copy {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 0;
+    font-size: 0.8rem;
+    color: var(--fg2);
+  }
+
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 900px) {
+    .project { grid-template-columns: 1fr; }
+    .project:nth-child(even) .mockup-container { order: -1; } /* Gambar selalu di atas saat mobile */
+    .hero-title { font-size: clamp(3rem, 10vw, 4.5rem); }
+    .footer-copy { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<div class="container">
+  <nav>
+    <a href="#">Satya.</a>
+    <div>
+      <a href="#work" style="margin-right:2rem">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1 class="hero-title">Designing Bridges Between Worlds</h1>
+    <p class="hero-subtitle">Hello, I'm Alfonsus Dwi Satya. A Strategic Designer blending user experience with global partnerships to build seamless digital and human ecosystems.</p>
+  </section>
+
+  <section id="work">
+    <h2 class="section-title">Selected Work</h2>
+    <div class="work-grid">
+      
+      <div class="project">
+        <div class="project-info">
+          <h3>International Global Network</h3>
+          <div class="tags">
+            <span>UX Design</span>
+            <span>Dashboard</span>
+          </div>
+          <p>Streamlining global youth partnership processes through an intuitive internal dashboard, reducing friction in cross-border communication.</p>
+          <a href="mailto:alfonsusdwisatya@gmail.com?subject=Request Access: IGN Case Study" class="cta-button">Request Case Study 🔒</a>
+        </div>
+        <div class="mockup-container">
+          <span class="mockup-placeholder">[ IGN Dashboard Visual / Mockup ]</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="mockup-container">
+          <span class="mockup-placeholder">[ Urnatech App Visual / Mockup ]</span>
+        </div>
+        <div class="project-info">
+          <h3>Urnatech Studio</h3>
+          <div class="tags">
+            <span>UI/UX</span>
+            <span>Telemedicine</span>
+          </div>
+          <p>Designing a seamless and accessible telemedicine experience, bridging the gap between healthcare providers and patients.</p>
+          <a href="mailto:alfonsusdwisatya@gmail.com?subject=Request Access: Urnatech Case Study" class="cta-button">Request Case Study 🔒</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div>
+      <div class="footer-label">Inquiries</div>
+      <div class="footer-val"><a href="mailto:alfonsusdwisatya@gmail.com">alfonsusdwisatya@gmail.com</a></div>
+    </div>
+    <div>
+      <div class="footer-label">Connect</div>
+      <div class="footer-val">
+        <a href="https://www.linkedin.com/in/dwi-satya-999558136" target="_blank">LinkedIn ↗</a><br>
+        <a href="#" target="_blank">Resume ↗</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-label">Location</div>
+      <div class="footer-val" style="color:var(--fg2)">Jakarta, Indonesia<br>Remote Worldwide</div>
+    </div>
+  </footer>
+  
+  <div class="footer-copy">
+    <span>© 2026 Alfonsus Dwi Satya — All Rights Reserved</span>
+    <span>Strategic Designer · Jakarta, Indonesia</span>
+  </div>
+</div>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
